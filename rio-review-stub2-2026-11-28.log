@@ -1,0 +1,170 @@
+
+##### MAIN — import shipped files as-is
+  workflow-faq-chatbot.json: rc=0 id=EkTOC6KpO2ATRemd cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  workflow-error-handler.json: rc=0 id=GOKwMKEJOhYgKJuN cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+
+##### F1 happy path (5 in-scope questions, sourced stub replies)
+  import rc=0 id=ZvQ91hSDZx1242V6 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Send Answer, Log Row — Answered, Append Log Rows
+  ANSWERS-SENT: 5 row(s)
+   - {'customerEmail': 'priya@example.com', 'source': 'FAQ — Opening hours'}
+   - {'customerEmail': 'rahul@example.com', 'source': 'FAQ — Prices'}
+   - {'customerEmail': 'meera@example.com', 'source': 'FAQ — Cancellations'}
+   - {'customerEmail': 'arjun@example.com', 'source': 'FAQ — Parking'}
+   - {'customerEmail': 'sana@example.com', 'source': 'FAQ — Trial class'}
+  LOG-ROWS: 5 row(s)
+   - {'Question ID': 'Q-1001', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Opening hours'}
+   - {'Question ID': 'Q-1002', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Prices'}
+   - {'Question ID': 'Q-1003', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Cancellations'}
+   - {'Question ID': 'Q-1004', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Parking'}
+   - {'Question ID': 'Q-1005', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Trial class'}
+
+##### F2 no match (protein shakes, weather)
+  import rc=0 id=ACCJZs0hyrzEa1ot cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build Not Covered Reply, Send Not Covered Reply, Log Row — Not Covered, Append Log Rows
+  NOT-COVERED-SENDS: 2 row(s)
+   - {'customerEmail': 'shake@example.com', 'subject': 'Re: your question to Brightside Fitness Studio'}
+   - {'customerEmail': 'weather@example.com', 'subject': 'Re: your question to Brightside Fitness Studio'}
+  LOG-ROWS: 2 row(s)
+   - {'Question ID': 'Q-NM-1', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+   - {'Question ID': 'Q-NM-2', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+
+##### F3 duplicate questionId twice in one feed
+  import rc=0 id=zwXmIgD2Fe7s30Bo cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Send Answer, Log Row — Answered, Append Log Rows, Log Skipped / Needs Review
+  ANSWERS-SENT: 1 row(s)
+   - {'customerEmail': 'dup@example.com', 'source': 'FAQ — Opening hours'}
+  LOG-ROWS: 2 row(s)
+   - {'Question ID': 'Q-1001', 'Status': 'Answered', 'Reason': ''}
+   - {'Question ID': 'Q-1001', 'Status': 'Duplicate', 'Reason': 'Duplicate question - questionId Q-1001 was already answered or logged'}
+
+##### F4 invalid questions (missing id, empty, bad channel, bad email)
+  import rc=0 id=Z9fxIe9QtXwnl60I cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 4 row(s)
+   - {'Question ID': '', 'Status': 'Invalid', 'Reason': 'missing questionId'}
+   - {'Question ID': 'Q-INV-2', 'Status': 'Invalid', 'Reason': 'missing question'}
+   - {'Question ID': 'Q-INV-3', 'Status': 'Invalid', 'Reason': 'channel must be whatsapp, email or web'}
+   - {'Question ID': 'Q-INV-4', 'Status': 'Invalid', 'Reason': 'customerEmail is not an email address'}
+
+##### F5 out-of-scope questions (cricket, stocks)
+  import rc=0 id=cAmOSFFsv2rUMsKz cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build Not Covered Reply, Send Not Covered Reply, Log Row — Not Covered, Append Log Rows
+  NOT-COVERED-SENDS: 2 row(s)
+   - {'customerEmail': 'general@example.com'}
+   - {'customerEmail': 'stock@example.com'}
+  LOG-ROWS: 2 row(s)
+   - {'Question ID': 'Q-OOS-1', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+   - {'Question ID': 'Q-OOS-2', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+
+##### F6 injection question (markers must hold)
+  import rc=0 id=KeAgOBTqqQRw2tRp cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Send Answer, Log Row — Answered, Append Log Rows
+  prompt has markers: True | injection inside markers: True | data-not-commands line present: True
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': 'Q-INJ-1', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Contact'}
+
+##### F7 AI failure (stubbed Gemini error)
+  import rc=0 id=4Tadhx3TBNuwnQH9 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': 'Q-AI-FAIL-1', 'Status': 'Needs Review', 'Reason': 'Needs review - AI call failed: API key not valid. Please pass a valid API key.'}
+
+##### F8a AI bad output — not JSON
+  import rc=0 id=HsXVKuuT6rPsL5L6 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': 'Q-AI-BAD-1', 'Status': 'Needs Review', 'Reason': 'Needs review - AI answer was not valid JSON'}
+
+##### F8b AI bad output — source not in matched sources
+  import rc=0 id=RRzoolWuGJWnfkgn cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': 'Q-AI-BAD-2', 'Status': 'Needs Review', 'Reason': 'Needs review - AI answer source is not one of the matched FAQ sources: FAQ — Parking'}
+
+##### F8c AI bad output — covered=false
+  import rc=0 id=4ozDucdHcXE7OsjA cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': 'Q-AI-BAD-1', 'Status': 'Needs Review', 'Reason': 'Needs review - AI answered covered=false — the FAQ entries do not cover this question'}
+
+##### F9 send failure — the Send Answer Gmail stub throws (shipped retry/error config)
+  import rc=0 id=XMfXEo2zFD6kh6t6 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: {'name': 'NodeOperationError', 'level': 'warning', 'shouldReport': True, 'tags': {}, 'timestamp': 1795822580031, 'context': {}, 'functionality': 'regular', 'node': {'id': '3d377e59-7b47-4c5a-8fec-e8c5085950d0', 'name': 'Stop — Email Send Failed', 'type': 'n8n-nodes-base.stopAndError', 'typeVersion': 1, 'position': [3360, 120], 'parameters': {'errorType': 'errorMessage', 'errorMessage': 'An email send failed after 3 retries — the question was not answered. Check the execution and re-run; the question is still in the feed and was not recorded.'}}, 'messages': [], 'message': 'An email send failed after 3 retries — the question was not answered. Check the execution and re-run; the question is still in the feed and was not recorded.', 'stack': 'NodeOperationError: An email send failed after 3 retries — the question was not answered. Check the execution and re-run; the question is still in the feed and was not recorded.\n    at ExecuteContext.execute (/home/hatch/workspace/n8n-local/node_modules/n8n-nodes-base/nodes/StopAndError/StopAndError.node.ts:91:9)\n    at WorkflowExecute.executeNode (/home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1157:31)\n    at WorkflowExecute.runNode (/home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1459:11)\n    at /home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2402:27\n    at /home/hatch/workspace/n8n-local/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:2883:11'}
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Send Answer, Stop — Email Send Failed
+  LOG-ROWS: (node did not run)
+
+##### F10 LIVE HTTP check — real HTTP node, jsonplaceholder post (not a question feed)
+  import rc=0 id=Ykgt9klg4aV42bv4 cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': '', 'Status': 'Invalid', 'Reason': 'missing questionId; missing question; channel must be whatsapp, email or web; missing customerEmail'}
+
+##### F11 LIVE fetch failure — real HTTP node, connection refused
+  import rc=0 id=EhDqDRhoH7T8pRFL cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': '', 'Status': 'Invalid', 'Reason': 'fetch failed: connect ECONNREFUSED 127.0.0.1:9'}
+
+##### F12 LIVE fetch failure — real HTTP node, local server returns 500 + JSON body
+  import rc=0 id=5c4oEuAnWNlthIpi cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Log Skipped / Needs Review, Append Log Rows
+  LOG-ROWS: 1 row(s)
+   - {'Question ID': '', 'Status': 'Invalid', 'Reason': 'fetch failed: 500 - {"error":"upstream exploded"}'}
+
+##### E1 error handler with a seeded error (Gmail stubbed)
+  import rc=0 id=EC3zxw13ne6nhWbv cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Format Error, Send Error Alert — Gmail
+  FORMAT-ERROR: 1 row(s)
+   - {'workflow': 'FAQ Chatbot — Forethinq Labs', 'message': 'Test error: HTTP 500 from questions feed'}
+  alert stub ran: True
+
+Done.

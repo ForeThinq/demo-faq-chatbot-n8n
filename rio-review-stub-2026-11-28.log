@@ -1,0 +1,45 @@
+
+##### MAIN — import shipped files as-is
+  workflow-faq-chatbot.json: rc=0 id=mBd4bf5PXTLNw39a cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  workflow-error-handler.json: rc=0 id=AqgoeoBH69L90bPp cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+
+##### F1 happy path (5 in-scope questions, sourced stub replies)
+  import rc=0 id=6gHOjCb9IpRUOulG cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build AI Answer Prompt, HTTP Request — Draft Answer — Gemini, Validate AI Answer, IF — AI Answer OK?, Send Answer, Log Row — Answered, Append Log Rows
+  ANSWERS-SENT: 5 row(s)
+   - {'customerEmail': 'priya@example.com', 'source': 'FAQ — Opening hours'}
+   - {'customerEmail': 'rahul@example.com', 'source': 'FAQ — Prices'}
+   - {'customerEmail': 'meera@example.com', 'source': 'FAQ — Cancellations'}
+   - {'customerEmail': 'arjun@example.com', 'source': 'FAQ — Parking'}
+   - {'customerEmail': 'sana@example.com', 'source': 'FAQ — Trial class'}
+  LOG-ROWS: 5 row(s)
+   - {'Question ID': 'Q-1001', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Opening hours'}
+   - {'Question ID': 'Q-1002', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Prices'}
+   - {'Question ID': 'Q-1003', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Cancellations'}
+   - {'Question ID': 'Q-1004', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Parking'}
+   - {'Question ID': 'Q-1005', 'Status': 'Answered', 'Reason': '', 'Source': 'FAQ — Trial class'}
+
+##### F2 no match (protein shakes, weather)
+  import rc=0 id=cstSnuVIEFQgj1ao cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
+  execution error: None
+  nodes ran: Manual Trigger, Seed Test Input, Set — FAQ Config, HTTP Request — Fetch Questions, Validate & Route, Read FAQ, Read Log, Dedupe & Match FAQ, Switch — By Route, Build Not Covered Reply, Send Not Covered Reply, Log Row — Not Covered, Append Log Rows
+  NOT-COVERED-SENDS: 2 row(s)
+   - {'customerEmail': 'shake@example.com', 'subject': 'Re: your question to Brightside Fitness Studio'}
+   - {'customerEmail': 'weather@example.com', 'subject': 'Re: your question to Brightside Fitness Studio'}
+  LOG-ROWS: 2 row(s)
+   - {'Question ID': 'Q-NM-1', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+   - {'Question ID': 'Q-NM-2', 'Status': 'Not covered', 'Reason': 'No FAQ entry matched this question'}
+
+##### F3 duplicate questionId twice in one feed
+  import rc=0 id=pFwqXZO7mfA0EWMU cense SDK] Skipping renewal on init: license cert is not initialized
+Importing 1 workflows...
+Succes
