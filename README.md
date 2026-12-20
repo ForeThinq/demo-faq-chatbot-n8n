@@ -14,11 +14,11 @@
 
 **What it does, start to finish:** on a schedule (daily 09:00) or a manual run, it fetches questions from a configurable URL, validates each one (questionId present, question non-empty and at most 1000 characters, channel whatsapp / email / web, customer email valid), dedupes by questionId against the Log sheet, and keyword-matches the question against the FAQ sheet. A matched question goes to Gemini, which drafts an answer from the matched FAQ entries only — the question sits inside markers and is treated as data, not commands. The draft is validated field by field; a bad draft, a covered=false answer, or a failed AI call goes to a "Needs Review" log row, never to a made-up answer. An unmatched question gets a not-covered reply naming the handoff email, and is logged for a human.
 
-**Who it is for:** a small business (fitness studio, salon, clinic, real-estate office, Shopify store) whose customers keep asking the same questions, and a freelancer who wants to sell exactly that.
+**Who it is for:** a small business (fitness studio, salon, clinic, real-estate office, Shopify store) whose customers keep asking the same questions.
 
 **What you get:** the workflow, an error handler, a sample FAQ file, sample questions for every path, a test table, unit tests and a full in-n8n test record. Everything runs on sample or fake data; no real credentials are in the repo.
 
-**Status:** built and tested 2026-11-16 (see [Tested on](#tested-on)). Not yet run against a real Google Sheet, a real Gmail account, a real Gemini key, or a real questions feed — see [what still needs a live test](#tested-on). First project of the "FAQ chatbot" Type — published 2026-11-28 with Akshay's yes.
+**Status:** built and tested 2026-11-16 (see [Tested on](#tested-on)). Not yet run against a real Google Sheet, a real Gmail account, a real Gemini key, or a real questions feed — see [what still needs a live test](#tested-on).
 
 ## How it works
 
@@ -107,15 +107,12 @@ n8n 2.46.6 · Google Sheets · Gmail · Gemini 3.1 Flash-Lite (answer drafts onl
 
 | File | What it is |
 | --- | --- |
-| `PLAN.md` | Problem, scope, design (node list) |
 | `workflow-faq-chatbot.json` | Main workflow (23 nodes) |
 | `workflow-error-handler.json` | Error handler (3 nodes) |
-| `build_workflows.py` | Generator that builds the two workflow JSONs |
 | `test_logic.js` | Unit tests mirroring the workflow logic (64 assertions) |
 | `run_stub.py` | In-n8n stub-run driver |
 | `TEST-RESULTS.md` | Unit results + the in-n8n stub run record + Rio's review |
 | `test-table.md` | Question-by-question test table (19 questions) |
-| `stub-runs-2026-11-16.log` | Raw log, in-n8n stub run |
 | `sample-faq.json` | Sample FAQ file — the bot's only knowledge source (8 entries) |
 | `sample-questions.json` | Sample questions for every path (19 questions) |
 | `assets/badges/` | Self-hosted README badges (n8n, Google Sheets, Gmail) |
@@ -126,7 +123,7 @@ n8n 2.46.6 · Google Sheets · Gmail · Gemini 3.1 Flash-Lite (answer drafts onl
 
 - **Tested live:** the real HTTP node against jsonplaceholder (a non-question payload, logged Invalid end to end); a live connection-refused fetch (Invalid log row "fetch failed: connect ECONNREFUSED 127.0.0.1:9"); a live HTTP 500 with a JSON body from a local server (Invalid log row "fetch failed: 500 - ..."); unit tests on the real logic (64/64).
 - **Tested with stubbed nodes:** the HTTP fetch for the sample questions, the Gemini call (scripted sourced replies and scripted errors), the Google Sheets read/append nodes, and the Gmail send nodes (Code passthrough stubs; one Gmail stub throws to verify the loud-stop path).
-- **Still needs a live test:** a real Google Sheet (FAQ + Log tabs with real credentials); real Gmail sends; a real Gemini key drafting an answer — the stubbed replies prove routing and validation, not the live model's wording; a real questions feed URL; Akshay's local n8n import and run.
+- **Still needs a live test:** a real Google Sheet (FAQ + Log tabs with real credentials); real Gmail sends; a real Gemini key drafting an answer — the stubbed replies prove routing and validation, not the live model's wording; a real questions feed URL; a local n8n import and run.
 
 ## Known limits
 
@@ -139,3 +136,7 @@ n8n 2.46.6 · Google Sheets · Gmail · Gemini 3.1 Flash-Lite (answer drafts onl
 - A failed send stops the run loudly (Stop node + error workflow) and the question is retried on the next sweep — but the run does not continue with the remaining questions in that batch.
 - The Gemini draft is validated, but a plausible-sounding wrong answer (right shape, wrong facts) still needs the human who approves the draft to catch it — and a Needs Review question is only as good as the human who picks it up.
 - Model note: gemini-3.1-flash-lite is GA with retirement listed as May 7, 2027 or later in Google's docs; if it is retired, the model in the Draft Answer node needs swapping.
+
+---
+
+Built by [Forethinq Labs](https://github.com/ForeThinq). Want this for your business? 📧 forethinq@gmail.com
